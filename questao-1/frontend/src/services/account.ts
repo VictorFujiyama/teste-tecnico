@@ -9,5 +9,11 @@ const accounts: Account[] = [
 ];
 
 export async function getAccounts(): Promise<Account[]> {
-  return accounts;
+  return [...accounts];
+}
+
+export async function createAccount({ name, description }: IFormProps): Promise<Account> {
+  const account = { id: Math.max(0, ...accounts.map((a) => a.id)) + 1, name, description };
+  accounts.push(account);
+  return account;
 }

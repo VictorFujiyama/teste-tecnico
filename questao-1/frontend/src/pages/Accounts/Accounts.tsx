@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import Header from '../../components/Header/Header';
 import Footer from '../../components/Footer/Footer';
 import Button from '../../components/Button/button';
 import CardAccount from '../../components/CardAccount/CardAccount';
+import AccountModal from '../../components/CreateAccountModal/CreateAccountModal';
 import { Icons } from '../../components/Icons/Icons';
-import { getAccounts } from '../../services/account';
+import { createAccount, getAccounts } from '../../services/account';
 import styles from './styles.module.scss';
 
 function Accounts() {
@@ -13,6 +14,14 @@ function Accounts() {
     queryKey: ['accounts'],
     queryFn: getAccounts,
   });
+
+  const queryClient = useQueryClient();
+  const createMutation = useMutation({
+    mutationFn: createAccount,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['accounts'] }),
+  });
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
@@ -43,6 +52,7 @@ function Accounts() {
             icon={Icons.icPlus}
             text="Adicionar conta"
             style={{ fontSize: 18 }}
+            onClick={() => setIsModalOpen(true)}
           />
         </section>
 
@@ -62,6 +72,9 @@ function Accounts() {
         </div>
       </main>
       <Footer />
+      {isModalOpen && (
+        <AccountModal closeModal={() => setIsModalOpen(false)} createAccount={createMutation} />
+      )}
     </>
   );
 }
