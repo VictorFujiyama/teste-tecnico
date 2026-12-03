@@ -5,9 +5,13 @@ import Footer from '../../components/Footer/Footer';
 import Button from '../../components/Button/button';
 import CardAccount from '../../components/CardAccount/CardAccount';
 import AccountModal from '../../components/CreateAccountModal/CreateAccountModal';
+import ModalDelete from '../../components/ModalDelete/ModalDelete';
 import { Icons } from '../../components/Icons/Icons';
-import { createAccount, getAccounts } from '../../services/account';
+import { type Account, createAccount, deleteAccount, getAccounts } from '../../services/account';
 import styles from './styles.module.scss';
+
+// Um modal aberto por vez; o de excluir sempre sabe qual conta.
+type ModalState = { type: 'create' } | { type: 'delete'; account: Account } | null;
 
 function Accounts() {
   const { data: accounts = [] } = useQuery({
@@ -15,13 +19,20 @@ function Accounts() {
     queryFn: getAccounts,
   });
 
+  const [modal, setModal] = useState<ModalState>(null);
+
   const queryClient = useQueryClient();
   const createMutation = useMutation({
     mutationFn: createAccount,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['accounts'] }),
   });
-
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const deleteMutation = useMutation({
+    mutationFn: deleteAccount,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['accounts'] });
+      setModal(null);
+    },
+  });
 
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
@@ -52,7 +63,7 @@ function Accounts() {
             icon={Icons.icPlus}
             text="Adicionar conta"
             style={{ fontSize: 18 }}
-            onClick={() => setIsModalOpen(true)}
+            onClick={() => setModal({ type: 'create' })}
           />
         </section>
 
@@ -66,14 +77,24 @@ function Accounts() {
                 selectedId={selectedId}
                 // Apesar do nome, no componente esse callback só abre/fecha o menu.
                 handleEditAccount={(id) => setSelectedId((prev) => (prev === id ? null : id))}
+                handleDeleteAccount={() => setModal({ type: 'delete', account })}
               />
             </div>
           ))}
         </div>
       </main>
       <Footer />
-      {isModalOpen && (
-        <AccountModal closeModal={() => setIsModalOpen(false)} createAccount={createMutation} />
+
+      {modal?.type === 'create' && (
+        <AccountModal closeModal={() => setModal(null)} createAccount={createMutation} />
+      )}
+      {modal?.type === 'delete' && (
+        <ModalDelete
+          headerName="Excluir conta permanentemente"
+          selectedName={modal.account.name}
+          closeConfirmModal={() => setModal(null)}
+          handleDelete={() => deleteMutation.mutate(modal.account.id)}
+        />
       )}
     </>
   );

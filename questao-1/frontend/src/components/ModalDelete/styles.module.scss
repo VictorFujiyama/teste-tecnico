@@ -55,6 +55,11 @@
           color: #333;
         }
       }
+
+      // O X fica num <span>, que reserva espaço de texto embaixo e deixa o ícone mais alto.
+      > span {
+        display: flex;
+      }
     }
 
     .text {

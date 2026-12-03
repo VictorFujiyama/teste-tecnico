@@ -17,3 +17,8 @@ export async function createAccount({ name, description }: IFormProps): Promise<
   accounts.push(account);
   return account;
 }
+
+export async function deleteAccount(id: number): Promise<void> {
+  const index = accounts.findIndex((a) => a.id === id);
+  if (index !== -1) accounts.splice(index, 1);
+}
