@@ -1,4 +1,4 @@
-// Mesmo recuo lateral do Header, para o conteúdo alinhar com ele.
+// 100px dos lados, medido na imagem 1 (o Header usa 102px).
 .page {
     flex: 1;
     width: 100%;
@@ -24,4 +24,10 @@
         font-size: 16px;
         color: var(--grey-600);
     }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 371px);
+    gap: 24px;
 }
