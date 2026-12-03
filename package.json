@@ -1,7 +1,10 @@
 {
   "name": "teste-tecnico",
   "private": true,
-  "workspaces": ["questao-1/frontend"],
+  "workspaces": [
+    "questao-1/frontend",
+    "questao-1/backend"
+  ],
   "engines": {
     "node": ">=22.12.0"
   },
@@ -9,5 +12,9 @@
     "dev": "npm run dev -w frontend",
     "build": "npm run build -w frontend",
     "lint": "npm run lint -w frontend"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "@parcel/watcher": false
   }
 }
