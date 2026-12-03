@@ -1,0 +1,27 @@
+// Mesmo recuo lateral do Header, para o conteúdo alinhar com ele.
+.page {
+    flex: 1;
+    width: 100%;
+    padding: 35px 100px 48px;
+}
+
+.titleBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 24px;
+    margin-bottom: 48px;
+    border-bottom: 1px solid var(--grey-200);
+
+    h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--grey-700);
+    }
+
+    p {
+        margin-top: 7px;
+        font-size: 16px;
+        color: var(--grey-600);
+    }
+}

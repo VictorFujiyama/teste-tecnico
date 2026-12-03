@@ -1,64 +1,64 @@
 // Variáveis usadas pelos componentes fornecidos e que não vieram no material.
 // Cores medidas nos pixels das imagens de referência.
 :root {
-  --white: #FFFFFF;
+    --white: #FFFFFF;
 
-  --blue-300: #86AAF3;
-  --blue-400: #517AED;
-  --blue-500: #3255E2;
-  --blue-700: #1A2151;
+    --blue-300: #86AAF3;
+    --blue-400: #517AED;
+    --blue-500: #3255E2;
+    --blue-700: #1A2151;
 
-  --grey-100: #F5F6F8;
-  --grey-200: #E2E8ED;
-  --grey-300: #C1CAD3;
-  --grey-400: #86919D;
-  --grey-500: #56606B;
-  --grey-600: #373F4A;
-  --grey-700: #151A21;
+    --grey-100: #F5F6F8;
+    --grey-200: #E2E8ED;
+    --grey-300: #C1CAD3;
+    --grey-400: #86919D;
+    --grey-500: #56606B;
+    --grey-600: #373F4A;
+    --grey-700: #151A21;
 
-  --red-500: #D7001E;
+    --red-500: #D7001E;
 
-  --border-radius-sm: 4px;
-  --border-radius-md: 8px;
-  --border-radius-lg: 8px;
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 8px;
 }
 
 // Os componentes contam com box-sizing border-box e margens zeradas.
 *,
 *::before,
 *::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  // Medindo a largura dos textos nas imagens, a fonte que bate é Helvetica/Arial.
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.4;
-  color: var(--grey-600);
-  background: var(--white);
-  -webkit-font-smoothing: antialiased;
+    // Medindo a largura dos textos nas imagens, a fonte que bate é Helvetica/Arial.
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.4;
+    color: var(--grey-600);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+    color: inherit;
+    text-decoration: none;
 }
 
 input {
-  font: inherit;
+    font: inherit;
 }
 
 button {
-  font-family: inherit;
-  line-height: 1;
-  cursor: pointer;
+    font-family: inherit;
+    line-height: 1;
+    cursor: pointer;
 }
 
 // Footer colado no fim da tela, como na imagem 1.
 #root {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }

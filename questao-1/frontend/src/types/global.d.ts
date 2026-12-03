@@ -1,3 +1,5 @@
+// Tipos que os componentes fornecidos usam sem importar (no projeto original eram
+// globais) e que não vieram no material.
 interface IFormProps {
     id?: number;
     name: string;
