@@ -58,19 +58,19 @@ const AccountModal: React.FC<IAccountModalProps> = ({
         </header>
         <form className={styles.bodyModal}>
           <div className={styles.input_wrapper}>
-            <label htmlFor="name">Nome da Conta</label>
-            <input type="text" id="name" {...register("name")} placeholder="Ex: AdOps" />
+            <label htmlFor="name">Nome da conta</label>
+            <input type="text" id="name" {...register("name")} placeholder="Ex.: AdOps" />
             <span>Escolha um nome único, simples e fácil de ser lembrado.</span>
           </div>
           <div className={styles.input_wrapper}>
             <label htmlFor="description">Descrição da conta</label>
-            <input type="text" id="description" {...register("description")} maxLength={40} placeholder="Ex: Conta que gerencia tais repositórios" />
+            <input type="text" id="description" {...register("description")} maxLength={40} placeholder="Ex.: Conta que gerencia tais classes de repositórios." />
             <span>A descrição deve ser curta. Máximo de 40 caracteres.</span>
           </div>
         </form>
         <footer className={styles.footerModal}>
             <Button mode="tertiary" text="Voltar" onClick={closeModal} />
-            <Button mode="primary" text={editedAccount ? "Salvar Alterações" : "Criar Conta"} type="submit" onClick={handleSubmit(onSubmit)} />
+            <Button mode="primary" text={editedAccount ? "Salvar alterações" : "Criar conta"} type="submit" onClick={handleSubmit(onSubmit)} />
 
         </footer>
       </div>

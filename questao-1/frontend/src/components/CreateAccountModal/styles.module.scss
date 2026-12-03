@@ -1,5 +1,5 @@
 .addAccountModal {
-    position: absolute;
+    position: fixed;
     top: 0;
     right: 0;
     bottom: 0;
@@ -66,7 +66,7 @@
                     font-size: 16px;
                     color: var(--grey-600);
 
-                    &:placeholder {
+                    &::placeholder {
                         font-size: 16px;
                         font-weight: 400;
                         color: var(--grey-300);
