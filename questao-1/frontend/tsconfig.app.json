@@ -2,12 +2,16 @@
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "target": "es2023",
-    "lib": ["ES2023", "DOM"],
+    "lib": [
+      "ES2023",
+      "DOM"
+    ],
     "module": "esnext",
-    "types": ["vite/client"],
+    "types": [
+      "vite/client"
+    ],
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,
-
     /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
@@ -15,12 +19,28 @@
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
-
     /* Linting */
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": [
+    "src"
+  ],
+  // Componentes fornecidos que a página de Contas não usa. Eles importam módulos
+  // que não vieram no material (hooks/useGlobal, services/*, utils/toastify) ou
+  // tipos globais não fornecidos, por isso não compilam sozinhos.
+  "exclude": [
+    "src/components/index.ts",
+    "src/components/AsyncBannerModal",
+    "src/components/CardProject",
+    "src/components/ChangeHistory",
+    "src/components/ConfigRepository",
+    "src/components/CreateScriptTag",
+    "src/components/FilterData",
+    "src/components/FormRepository",
+    "src/components/Tabs",
+    "src/components/listTags"
+  ]
 }

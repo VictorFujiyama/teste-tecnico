@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+# Material fornecido: manter os bytes originais para o diff mostrar só as mudanças reais
+questao-1/frontend/src/components/** -text

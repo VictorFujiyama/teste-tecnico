@@ -1,4 +1,4 @@
-import React, { ButtonHTMLAttributes } from 'react';
+import React, { type ButtonHTMLAttributes } from 'react';
 import styles from './styles.module.scss';
 
 type IButtonProps =  'primary' | 'secondary' | 'tertiary' | 'quarternary';
@@ -6,7 +6,7 @@ type IButtonProps =  'primary' | 'secondary' | 'tertiary' | 'quarternary';
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   mode: IButtonProps
   text: string;
-  icon?: JSX.Element; 
+  icon?: React.JSX.Element; 
   onClick?: () => void;   
   style?: React.CSSProperties;
   type?: 'submit' | 'button'
