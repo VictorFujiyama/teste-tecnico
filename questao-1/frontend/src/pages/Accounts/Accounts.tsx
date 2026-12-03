@@ -7,11 +7,21 @@ import CardAccount from '../../components/CardAccount/CardAccount';
 import AccountModal from '../../components/CreateAccountModal/CreateAccountModal';
 import ModalDelete from '../../components/ModalDelete/ModalDelete';
 import { Icons } from '../../components/Icons/Icons';
-import { type Account, createAccount, deleteAccount, getAccounts } from '../../services/account';
+import {
+  type Account,
+  createAccount,
+  deleteAccount,
+  editAccount,
+  getAccounts,
+} from '../../services/account';
 import styles from './styles.module.scss';
 
-// Um modal aberto por vez; o de excluir sempre sabe qual conta.
-type ModalState = { type: 'create' } | { type: 'delete'; account: Account } | null;
+// Um modal aberto por vez; editar e excluir sempre sabem qual conta.
+type ModalState =
+  | { type: 'create' }
+  | { type: 'edit'; account: Account }
+  | { type: 'delete'; account: Account }
+  | null;
 
 function Accounts() {
   const { data: accounts = [] } = useQuery({
@@ -24,6 +34,10 @@ function Accounts() {
   const queryClient = useQueryClient();
   const createMutation = useMutation({
     mutationFn: createAccount,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['accounts'] }),
+  });
+  const editMutation = useMutation({
+    mutationFn: editAccount,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['accounts'] }),
   });
   const deleteMutation = useMutation({
@@ -75,6 +89,7 @@ function Accounts() {
                 name={account.name}
                 description={account.description}
                 selectedId={selectedId}
+                editModal={() => setModal({ type: 'edit', account })}
                 // Apesar do nome, no componente esse callback só abre/fecha o menu.
                 handleEditAccount={(id) => setSelectedId((prev) => (prev === id ? null : id))}
                 handleDeleteAccount={() => setModal({ type: 'delete', account })}
@@ -87,6 +102,14 @@ function Accounts() {
 
       {modal?.type === 'create' && (
         <AccountModal closeModal={() => setModal(null)} createAccount={createMutation} />
+      )}
+      {modal?.type === 'edit' && (
+        <AccountModal
+          closeModal={() => setModal(null)}
+          createAccount={createMutation}
+          editAccount={editMutation}
+          editedAccount={modal.account}
+        />
       )}
       {modal?.type === 'delete' && (
         <ModalDelete

@@ -22,3 +22,12 @@ export async function deleteAccount(id: number): Promise<void> {
   const index = accounts.findIndex((a) => a.id === id);
   if (index !== -1) accounts.splice(index, 1);
 }
+
+export async function editAccount({ id, name, description }: IFormProps): Promise<Account> {
+  const index = accounts.findIndex((a) => a.id === id);
+  if (index === -1) throw new Error('Conta não encontrada.');
+
+  const account = { id: accounts[index].id, name, description };
+  accounts[index] = account;
+  return account;
+}
