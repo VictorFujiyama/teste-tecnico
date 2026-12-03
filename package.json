@@ -1,0 +1,13 @@
+{
+  "name": "teste-tecnico",
+  "private": true,
+  "workspaces": ["questao-1/frontend"],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run dev -w frontend",
+    "build": "npm run build -w frontend",
+    "lint": "npm run lint -w frontend"
+  }
+}
