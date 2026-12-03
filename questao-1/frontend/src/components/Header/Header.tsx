@@ -1,9 +1,9 @@
 import React from 'react';
-// import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded';
+import { Icons } from '../Icons/Icons';
 
 import styles from './styles.module.scss';
 import logo from '/logo-adTags.png';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 
 const Header: React.FC = () => {
   return (
@@ -15,14 +15,14 @@ const Header: React.FC = () => {
 
 
       <ul>
-        <li><Link to="/">Home</Link></li>
-        {/* <li><Link to="/contas">Contas</Link></li>
-        <li><Link to="/templates">Templates</Link></li> */}
+        <li><NavLink to="/">Home</NavLink></li>
+        <li><NavLink to="/contas">Contas</NavLink></li>
+        <li><NavLink to="/templates">Templates</NavLink></li>
       </ul>
       </div>
 
 
-      {/* <div className={styles.signOut}><LogoutRoundedIcon/> <p>Sair</p></div> */}
+      <div className={styles.signOut}>{Icons['IcLogout']} <p>Sair</p></div>
 
     </header>
   );

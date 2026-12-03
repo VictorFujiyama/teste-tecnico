@@ -13,7 +13,7 @@
 
         img {
             max-width: 155px;
-            max-height: 28px;
+            max-height: 30px;
         }
 
         ul {
@@ -24,8 +24,12 @@
             justify-content: center;
 
             li {
-                width: 107px;
                 a {
+                    position: relative;
+                        display: flex;
+                        align-items: center;
+                        height: 70px;
+                        padding: 0 32px;
                     font-weight: 400;
                     font-size: 16px;
                     color: var(--white);
@@ -34,6 +38,15 @@
                     &:hover{
                         filter: brightness(0.8);
                     }
+&:global(.active)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 5px;
+    background-color: var(--blue-400);
+}
                 }
             }
         }
