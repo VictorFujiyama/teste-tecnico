@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import Header from '../../components/Header/Header';
 import Footer from '../../components/Footer/Footer';
@@ -15,6 +15,19 @@ function Accounts() {
   });
 
   const [selectedId, setSelectedId] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (selectedId === null) return;
+
+    // Fecha o menu ⋮ ao clicar fora do card que está com ele aberto.
+    const close = (event: MouseEvent) => {
+      const openCard = document.querySelector(`[data-account-id="${selectedId}"]`);
+      if (!openCard?.contains(event.target as Node)) setSelectedId(null);
+    };
+
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, [selectedId]);
 
   return (
     <>
@@ -35,15 +48,16 @@ function Accounts() {
 
         <div className={styles.grid}>
           {accounts.map((account) => (
-            <CardAccount
-              key={account.id}
-              id={account.id}
-              name={account.name}
-              description={account.description}
-              selectedId={selectedId}
-              // Apesar do nome, no componente esse callback só abre/fecha o menu.
-              handleEditAccount={(id) => setSelectedId((prev) => (prev === id ? null : id))}
-            />
+            <div key={account.id} data-account-id={account.id}>
+              <CardAccount
+                id={account.id}
+                name={account.name}
+                description={account.description}
+                selectedId={selectedId}
+                // Apesar do nome, no componente esse callback só abre/fecha o menu.
+                handleEditAccount={(id) => setSelectedId((prev) => (prev === id ? null : id))}
+              />
+            </div>
           ))}
         </div>
       </main>

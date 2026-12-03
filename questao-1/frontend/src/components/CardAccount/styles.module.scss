@@ -41,6 +41,11 @@
         .dropdown {
             position: relative;
             cursor: pointer;
+
+            &:has(.dropdownContent) > svg {
+                border-radius: 50%;
+                background-color: var(--grey-100);
+            }
         }
 
         .dropdownContent {
