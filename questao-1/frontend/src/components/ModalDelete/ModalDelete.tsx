@@ -40,7 +40,7 @@ const ModalDelete: React.FC<IModalDeleteProps> = ({
         </div>
         <div className={styles.text}>
           <p>
-            {question ?? `Tem certeza que deseja excluir ${isTag ? 'a tag' : 'a conta'} "${selectedName}"?`}
+            {question ?? <>Tem certeza que deseja excluir {isTag ? 'a tag' : 'a conta'} <strong>“{selectedName}”</strong>?</>}
           </p>
           <p>Essa ação não poderá ser desfeita.</p>
         </div>
