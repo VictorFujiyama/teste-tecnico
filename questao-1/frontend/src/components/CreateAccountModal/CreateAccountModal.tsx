@@ -69,7 +69,7 @@ const AccountModal: React.FC<IAccountModalProps> = ({
         </form>
         <footer className={styles.footerModal}>
             <Button mode="tertiary" text="Voltar" onClick={closeModal} />
-            <Button mode="primary" text={editedAccount ? "Salvar alterações" : "Criar conta"} type="submit" onClick={handleSubmit(onSubmit)} />
+            <Button mode="primary" text={editedAccount ? "Salvar alterações" : "Criar conta"} type="submit" disabled={editedAccount ? editAccount?.isPending : createAccount.isPending} onClick={handleSubmit(onSubmit)} />
 
         </footer>
       </div>

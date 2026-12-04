@@ -120,7 +120,10 @@ function Accounts() {
           headerName="Excluir conta permanentemente"
           selectedName={modal.account.name}
           closeConfirmModal={() => setModal(null)}
-          handleDelete={() => deleteMutation.mutate(modal.account.id)}
+          handleDelete={() => {
+            // Ignora o segundo clique enquanto a exclusão ainda está em andamento.
+            if (!deleteMutation.isPending) deleteMutation.mutate(modal.account.id);
+          }}
         />
       )}
     </>
