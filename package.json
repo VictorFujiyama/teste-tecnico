@@ -11,7 +11,8 @@
   "scripts": {
     "dev": "concurrently -n api,web -c blue,magenta --kill-others-on-fail \"npm run dev -w backend\" \"npm run dev -w frontend\"",
     "build": "npm run build -w frontend",
-    "lint": "npm run lint -w frontend"
+    "lint": "npm run lint -w frontend",
+    "test": "npm run test -w backend"
   },
   "overrides": {
     "@esbuild-kit/core-utils": {
