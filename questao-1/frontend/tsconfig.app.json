@@ -29,7 +29,7 @@
     "src"
   ],
   // Componentes fornecidos que a página de Contas não usa. Eles importam módulos
-  // que não vieram no material (hooks/useGlobal, services/*, utils/toastify) ou
+  // que não vieram no material (hooks/useGlobal, services/repository) ou
   // tipos globais não fornecidos, por isso não compilam sozinhos.
   "exclude": [
     "src/components/index.ts",

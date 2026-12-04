@@ -33,23 +33,27 @@ function Accounts() {
   const [modal, setModal] = useState<ModalState>(null);
 
   const queryClient = useQueryClient();
+  // Busca a lista de novo também no erro: um 404 ou 409 pode indicar que a tela está desatualizada.
+  const refreshAccounts = () => queryClient.invalidateQueries({ queryKey: ['accounts'] });
   // Como no FormRepository: o modal só fecha quando a API confirma; erros viram toast no main.tsx.
   const onSaved = (message: string) => {
-    queryClient.invalidateQueries({ queryKey: ['accounts'] });
     callToastify({ message, status: 'success' });
     setModal(null);
   };
   const createMutation = useMutation({
     mutationFn: createAccount,
     onSuccess: () => onSaved('Conta criada com sucesso!'),
+    onSettled: refreshAccounts,
   });
   const editMutation = useMutation({
     mutationFn: editAccount,
     onSuccess: () => onSaved('Conta editada com sucesso!'),
+    onSettled: refreshAccounts,
   });
   const deleteMutation = useMutation({
     mutationFn: deleteAccount,
     onSuccess: () => onSaved('Conta excluída com sucesso!'),
+    onSettled: refreshAccounts,
   });
 
   const [selectedId, setSelectedId] = useState<number | null>(null);
