@@ -1,33 +1,48 @@
 export type Account = Required<IFormProps>;
 
-// Temporário: as contas da imagem 1, até existir a API.
-const accounts: Account[] = [
-  { id: 1, name: 'Time UX', description: 'Descrição da conta.' },
-  { id: 2, name: 'AdOps', description: 'Descrição da conta.' },
-  { id: 3, name: 'TechOps', description: 'Descrição da conta.' },
-  { id: 4, name: 'Time Dev', description: 'Descrição da conta.' },
-];
+const TIMEOUT_MS = 10_000;
 
-export async function getAccounts(): Promise<Account[]> {
-  return [...accounts];
+// Chama a API; qualquer falha vira um Error com mensagem pronta para mostrar na tela.
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  try {
+    const response = await fetch(`/api/accounts${path}`, {
+      ...init,
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+
+    if (!response.ok) {
+      const body = await response.json().catch(() => null);
+      throw new Error(body?.message ?? 'Não foi possível concluir a operação.');
+    }
+
+    return response.status === 204 ? (undefined as T) : await response.json();
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'TimeoutError') {
+      throw new Error('O servidor demorou para responder. Tente novamente.');
+    }
+    if (error instanceof TypeError) {
+      throw new Error('Não foi possível conectar ao servidor.');
+    }
+    throw error;
+  }
 }
 
-export async function createAccount({ name, description }: IFormProps): Promise<Account> {
-  const account = { id: Math.max(0, ...accounts.map((a) => a.id)) + 1, name, description };
-  accounts.push(account);
-  return account;
+function jsonBody(data: unknown): RequestInit {
+  return { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) };
 }
 
-export async function deleteAccount(id: number): Promise<void> {
-  const index = accounts.findIndex((a) => a.id === id);
-  if (index !== -1) accounts.splice(index, 1);
+export function getAccounts(): Promise<Account[]> {
+  return request('');
 }
 
-export async function editAccount({ id, name, description }: IFormProps): Promise<Account> {
-  const index = accounts.findIndex((a) => a.id === id);
-  if (index === -1) throw new Error('Conta não encontrada.');
+export function createAccount({ name, description }: IFormProps): Promise<Account> {
+  return request('', { method: 'POST', ...jsonBody({ name, description }) });
+}
 
-  const account = { id: accounts[index].id, name, description };
-  accounts[index] = account;
-  return account;
+export function editAccount({ id, name, description }: IFormProps): Promise<Account> {
+  return request(`/${id}`, { method: 'PUT', ...jsonBody({ name, description }) });
+}
+
+export function deleteAccount(id: number): Promise<void> {
+  return request(`/${id}`, { method: 'DELETE' });
 }
