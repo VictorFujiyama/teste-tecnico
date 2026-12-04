@@ -11,6 +11,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     });
 
     if (!response.ok) {
+      // Em dev, com a API parada, quem responde é o proxy do Vite (502 sem corpo).
+      if (response.status >= 502 && response.status <= 504) {
+        throw new Error('Não foi possível conectar ao servidor.');
+      }
       const body = await response.json().catch(() => null);
       throw new Error(body?.message ?? 'Não foi possível concluir a operação.');
     }
