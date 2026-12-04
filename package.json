@@ -13,8 +13,9 @@
     "build": "npm run build -w frontend",
     "lint": "npm run lint -w frontend"
   },
-  "allowScripts": {
-    "esbuild": false,
-    "@parcel/watcher": false
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.28.2"
+    }
   }
 }
