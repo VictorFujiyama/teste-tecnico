@@ -8,5 +8,9 @@ export function accountRoutes(service: AccountService) {
     res.json(service.list());
   });
 
+  router.post('/', (req, res) => {
+    res.status(201).json(service.create(req.body));
+  });
+
   return router;
 }
