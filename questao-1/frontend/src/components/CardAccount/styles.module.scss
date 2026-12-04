@@ -15,6 +15,11 @@
         padding: 32px 24px;
         border-bottom: 1px solid var(--grey-300);
 
+        // Deixa o texto encolher: sem isso, nome sem espaço (ex.: 20 "A") empurra o ⋮ para fora do card.
+        > div:first-child {
+            min-width: 0;
+        }
+
         img {
             width: 40px;
             height: 40px;
@@ -24,17 +29,24 @@
             display: flex;
             flex-direction: column;
             gap: 4px;
+            min-width: 0;
             
             p {
                 font-size: 18px;
                 font-weight: bold;
                 color: var(--grey-600);
+                // Nome que não cabe termina em "…".
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
             }
 
             span {
                 color: var(--grey-600);
                 font-size: 14px;
                 font-weight: 400;
+                // Descrição sem espaço quebra a linha como as outras.
+                overflow-wrap: anywhere;
             }
         }
 
