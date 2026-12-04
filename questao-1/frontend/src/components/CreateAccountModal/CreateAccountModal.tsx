@@ -45,7 +45,6 @@ const AccountModal: React.FC<IAccountModalProps> = ({
         description: data.description
       });
     }
-    closeModal();
   }
 
   return (

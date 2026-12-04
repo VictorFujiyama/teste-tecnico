@@ -21,6 +21,10 @@
     --border-radius-sm: 4px;
     --border-radius-md: 8px;
     --border-radius-lg: 8px;
+
+    // Toast (react-toastify): as imagens não mostram um, então usa a fonte e o vermelho do projeto.
+    --toastify-font-family: inherit;
+    --toastify-color-error: var(--red-500);
 }
 
 // Os componentes contam com box-sizing border-box e margens zeradas.

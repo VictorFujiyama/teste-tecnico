@@ -14,6 +14,7 @@ import {
   editAccount,
   getAccounts,
 } from '../../services/account';
+import { callToastify } from '../../utils/toastify';
 import styles from './styles.module.scss';
 
 // Um modal aberto por vez; editar e excluir sempre sabem qual conta.
@@ -32,20 +33,23 @@ function Accounts() {
   const [modal, setModal] = useState<ModalState>(null);
 
   const queryClient = useQueryClient();
+  // Como no FormRepository: o modal só fecha quando a API confirma; erros viram toast no main.tsx.
+  const onSaved = (message: string) => {
+    queryClient.invalidateQueries({ queryKey: ['accounts'] });
+    callToastify({ message, status: 'success' });
+    setModal(null);
+  };
   const createMutation = useMutation({
     mutationFn: createAccount,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['accounts'] }),
+    onSuccess: () => onSaved('Conta criada com sucesso!'),
   });
   const editMutation = useMutation({
     mutationFn: editAccount,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['accounts'] }),
+    onSuccess: () => onSaved('Conta editada com sucesso!'),
   });
   const deleteMutation = useMutation({
     mutationFn: deleteAccount,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['accounts'] });
-      setModal(null);
-    },
+    onSuccess: () => onSaved('Conta excluída com sucesso!'),
   });
 
   const [selectedId, setSelectedId] = useState<number | null>(null);
