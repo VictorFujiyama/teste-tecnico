@@ -1,4 +1,4 @@
-import { asc, sql } from 'drizzle-orm';
+import { asc, eq, sql } from 'drizzle-orm';
 import type { Db } from '../db/client.ts';
 import { accounts } from '../db/schema.ts';
 
@@ -20,8 +20,20 @@ export function createAccountRepository(db: Db) {
         .get();
     },
 
+    findById(id: number): Account | undefined {
+      return db.select().from(accounts).where(eq(accounts.id, id)).get();
+    },
+
     create(data: AccountInput): Account {
       return db.insert(accounts).values(data).returning().get();
+    },
+
+    update(id: number, data: AccountInput): Account {
+      return db.update(accounts).set(data).where(eq(accounts.id, id)).returning().get();
+    },
+
+    remove(id: number): void {
+      db.delete(accounts).where(eq(accounts.id, id)).run();
     },
   };
 }
