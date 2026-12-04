@@ -19,6 +19,10 @@ As alterações feitas nos componentes fornecidos, com o motivo de cada uma, est
   - [Frontend](#frontend)
   - [Limitações conhecidas](#limitações-conhecidas)
 - [Questão 2](#questão-2)
+  - [Como testar o banner](#como-testar-o-banner)
+  - [Como o script funciona](#como-o-script-funciona)
+  - [Decisões](#decisões)
+  - [Observações](#observações)
 
 ## Como rodar
 
@@ -246,4 +250,69 @@ Os testes automatizados cobrem a API. O front foi verificado no navegador, compa
 
 ## Questão 2
 
-<!-- TODO: Questão 2 ainda não implementada -->
+Todo o código está em [`questao-2/banner.js`](questao-2/banner.js). O `questao-2/index.html` é só uma página vazia que inclui o script, para testar.
+
+### Como testar o banner
+
+Abra o `questao-2/index.html` no navegador. Duplo clique funciona (testado no Chrome), não precisa de servidor. O banner aparece fixo embaixo da página.
+
+Para usar em outra página, cole o conteúdo do `banner.js` dentro de uma tag `<script>`, no `<head>` ou no `<body>`:
+
+```html
+<script>
+  /* conteúdo do banner.js */
+</script>
+```
+
+Também funciona incluir o arquivo pelo `src`, com o caminho relativo à página. O `index.html` faz assim porque está na mesma pasta:
+
+```html
+<script src="banner.js"></script>
+```
+
+No DevTools:
+
+- Refresh: na aba Network (Rede, com o Chrome em português), filtre por `gampad/ads`. Tem uma requisição na carga e outra a cada 30 segundos.
+- Mobile: clique no ícone de celular e tablet, no canto superior esquerdo do DevTools, escolha uma tela menor que 768px e recarregue a página. O banner vira 300x250 no canto inferior direito.
+- Redimensionar sem recarregar: o banner continua no formato atual e muda de tamanho e de posição no próximo refresh (até 30 segundos). Isso é intencional, veja [Decisões](#decisões).
+
+Alguns pedidos de medição do criativo aparecem com erro ou cancelados nessa aba. São do anúncio e do Google, não do script.
+
+Com bloqueador de anúncio o `gpt.js` não carrega e o banner não aparece. Desative o bloqueador ou use uma janela anônima sem extensões.
+
+### Como o script funciona
+
+É uma IIFE, então a única global que ele usa é o `googletag`. Ao rodar, o script:
+
+1. Espera o `<body>` existir, caso esteja no `<head>`.
+2. Injeta um `<style>` com as duas posições do banner (desktop e mobile).
+3. Cria o `<div>` do anúncio no fim do `<body>`, já com a posição da largura atual da tela.
+4. Cria a fila `googletag.cmd` e injeta o `gpt.js`, se a página ainda não tiver esse script.
+5. Quando a GPT carrega, define o slot `/8804/teste/qa1` com o sizeMapping, chama `display` e agenda o `refresh([slot])` a cada 30 segundos. A cada anúncio renderizado, ajusta a posição ao tamanho que chegou.
+
+Posicionamento:
+
+| Tela | Tamanho | Posição |
+| --- | --- | --- |
+| A partir de 768px | 728x90 | `position: fixed`, `bottom: 0`, centralizado |
+| Menor que 768px | 300x250 | `position: fixed`, `right: 20px`, `bottom: 20px` |
+
+### Decisões
+
+- Breakpoint de 768px: é o do exemplo de sizeMapping no PDF. A posição inicial do contêiner usa o mesmo valor, com `matchMedia`.
+- Desktop centralizado: o texto do PDF só pede `bottom: 0`, mas a figura mostra o banner no meio da tela. Centralizei com `left: 0; right: 0; margin: 0 auto`.
+- O `<div>` tem a largura e a altura do anúncio de cada formato, como a documentação da GPT recomenda. Sem tamanho no CSS, num slot com vários tamanhos a GPT usa a menor altura e a maior largura declaradas, o que aqui daria 728x90 também no mobile.
+- O refresh usa só `googletag.pubads().refresh([slot])`, com o slot do banner. Não tem `clear()`, `location.reload` nem recriação do slot.
+- O PDF mostra o `refresh` dentro de um novo `googletag.cmd.push`. Aqui o `setInterval` é criado dentro da função que já roda pela fila, com a GPT carregada, então o `push` extra não é necessário.
+- Ao redimensionar a janela (ou girar o celular), o banner só muda de posição no próximo refresh, junto com o anúncio novo. O anúncio que já está na tela não muda de tamanho sozinho; se a posição trocasse na hora, um 300x250 ficaria cortado embaixo ou um 728x90 ficaria no canto passando da borda até o refresh. Por isso a posição não vem de media query: o script escuta o `slotRenderEnded` da GPT e ajusta a posição ao tamanho do anúncio que chegou. Com isso, o anúncio nunca é trocado antes dos 30 segundos, o intervalo mínimo de refresh recomendado pela documentação da GPT. Trocar a cada redimensionamento geraria impressões que ficam pouco tempo na tela, o que distorce os números de impressão e de visibilidade que o anunciante acompanha.
+- Como o script pode ser colado em qualquer página, o `<div>` zera `margin`, `padding` e `border`, para regras da página (como `div { margin: ... }`) não tirarem o banner do lugar.
+- O `<div>` usa `pointer-events: none` e só o iframe do anúncio recebe clique. Sem anúncio (resposta vazia ou bloqueador), a área transparente não atrapalha cliques na página.
+- Se o script for incluído duas vezes, a segunda execução para ao encontrar o `<div>`. O `gpt.js` não é injetado se a página já tiver um script com `/tag/js/gpt.js`.
+- Carregamento dinâmico da GPT: a documentação do Google recomenda carregar o `gpt.js` com uma tag estática no `<head>`, mas o PDF pede tudo no `.js` único, então o script injeta a tag.
+
+### Observações
+
+- Ao passar de desktop para mobile, até o próximo refresh, o 728x90 continua embaixo e passa da largura de uma tela estreita. O criativo tem largura fixa, então não tem posição em que ele caiba.
+- A documentação recomenda dar refresh só em anúncio visível. Como o banner é fixo, ele fica sempre na tela enquanto a aba está aberta.
+- O script não pausa o refresh com a aba em segundo plano, porque o PDF pede o intervalo fixo. Uma melhoria seria pular o refresh enquanto `document.visibilityState` for `hidden`.
+- Em produção, inventário com refresh por tempo precisa ser declarado no Ad Manager, e 30 segundos é o mínimo permitido pela política ([Declare inventory that refreshes](https://support.google.com/admanager/answer/6286179)). Isso se configura no painel do Ad Manager.
