@@ -1,5 +1,6 @@
 .cardAccount {
-    width: 371px;
+    // Ocupa a coluna da grade da página, que decide quantos cabem por linha.
+    width: 100%;
     height: 165px;
     border: 1px solid var(--grey-300);
     border-radius: var(--border-radius-lg);
